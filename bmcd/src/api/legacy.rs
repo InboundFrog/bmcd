@@ -449,9 +449,9 @@ fn get_sdcard_info() -> LegacyResponse {
             )
             .into()
         }
-        Err(_) => (
+        Err(e) => (
             StatusCode::BAD_REQUEST,
-            "Failed to get microSD card info: {}",
+            format!("Failed to get microSD card info: {e}"),
         )
             .into(),
     }
